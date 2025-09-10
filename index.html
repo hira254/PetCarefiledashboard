@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinary Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 20px 32px;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.15);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+            letter-spacing: -0.025em;
+        }
+
+        .aptech {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .nav-item.active {
+            color: #1e40af;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .main-content {
+            padding: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 32px;
+            letter-spacing: -0.025em;
+        }
+
+        /* Creating separate dashboard sections instead of merged grid */
+        .dashboard-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .section-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .appointments-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .calendar-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .patients-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        /* Remove old card and dashboard-grid styles */
+        .card {
+            display: none;
+        }
+
+        .dashboard-grid {
+            display: none;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .calendar-title {
+            font-weight: 600;
+            color: #374151;
+            font-size: 16px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            padding: 12px 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 12px 4px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day:hover {
+            background-color: #f1f5f9;
+        }
+
+        .calendar-day.today {
+            background: #ef4444;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .calendar-day.selected {
+            background: #f59e0b;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+        }
+
+        .calendar-day.highlight {
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        .appointments-list {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+
+        .appointment-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+
+        .appointment-info h4 {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .appointment-info p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .appointment-action {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .btn-view {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+        }
+
+        .btn-restment {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-restment:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .btn-reschedule {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-reschedule:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .patient-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+
+        .patient-card:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+
+        .patient-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+        }
+
+        .patient-info {
+            flex: 1;
+        }
+
+        .patient-info h4 {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        .patient-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 2px;
+        }
+
+        .btn-view-profile {
+            background: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .btn-view-profile:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .profile-status {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            background: #22c55e;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .progress-section {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            width: 88%;
+            border-radius: 6px;
+        }
+
+        .btn-edit-profile {
+            width: 100%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-edit-profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .section-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .nav {
+                gap: 4px;
+                padding: 6px;
+            }
+            
+            .nav-item {
+                padding: 10px 12px;
+            }
+            
+            .nav-item span {
+                display: none;
+            }
+
+            .header {
+                padding: 16px 20px;
+            }
+
+            .logo-section {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">FurSheild</div>
+           
+        </div>
+        
+        <nav class="nav">
+            <a href="index.html" class="nav-item active">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="patient.html" class="nav-item">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Patients</span>
+            </a>
+            <a href="appoiment.html" class="nav-item">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"/>
+                </svg>
+                <span>Appointments</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                </svg>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="user-section">
+            <div class="user-avatar">DC</div>
+            <span>Dr. Chen</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="welcome-title">Welcome, Dr. Chen!</h1>
+        
+        <!-- Replaced merged layout with separate sections -->
+        <div class="dashboard-sections">
+            <!-- Calendar and Appointments Row -->
+            <div class="section-row">
+                <div class="calendar-section">
+                    <h2 class="card-title">Calendar</h2>
+                    
+                    <div class="calendar-header">
+                        <div class="calendar-title">December 2024</div>
+                    </div>
+                    
+                    <div class="calendar-grid">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mo</div>
+                        <div class="calendar-day-header">Tu</div>
+                        <div class="calendar-day-header">We</div>
+                        <div class="calendar-day-header">Th</div>
+                        <div class="calendar-day-header">Fr</div>
+                        <div class="calendar-day-header">Sa</div>
+                        
+                        <div class="calendar-day"></div>
+                        <div class="calendar-day"></div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+                        <div class="calendar-day selected">11</div>
+                        <div class="calendar-day">12</div>
+                        
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day">15</div>
+                        <div class="calendar-day today">16</div>
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day highlight">19</div>
+                        
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day">22</div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day selected">25</div>
+                        <div class="calendar-day">26</div>
+                        
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day">30</div>
+                        <div class="calendar-day">31</div>
+                    </div>
+                </div>
+
+                <div class="appointments-section">
+                    <h2 class="card-title">Upcoming Appointments</h2>
+                    
+                    <div class="appointments-list">
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>New Vet Report (Whisker)</h4>
+                                <p>Oct 26, 2024</p>
+                            </div>
+                        </div>
+                        
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>New Vet Report New Buddy</h4>
+                                <p>Oct 26, 2024</p>
+                            </div>
+                            <button class="appointment-action btn-view">View Profile</button>
+                        </div>
+                        
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Buddy Mer (# Mitts)</h4>
+                                <p>Oct 26, 2024</p>
+                            </div>
+                            <button class="appointment-action btn-restment">Treatment</button>
+                        </div>
+                        
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>FocbIVRepoot New Puppy</h4>
+                                <p>Oct 26, 2024</p>
+                            </div>
+                            <button class="appointment-action btn-view">View Profile</button>
+                        </div>
+                        
+                        <div class="appointment-item">
+                            <div class="appointment-info">
+                                <h4>Training Your Eattis New Puppy</h4>
+                                <p>Oct 26, 2024</p>
+                            </div>
+                            <button class="appointment-action btn-reschedule">Reschedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients and Profile Row -->
+            <div class="section-row">
+                <div class="patients-section">
+                    <h2 class="card-title">Patient Quick Access</h2>
+                    
+                    <div class="patient-card">
+                        <div class="patient-avatar">B</div>
+                        <div class="patient-info">
+                            <h4>Buddy</h4>
+                            <p>Golden Retriever</p>
+                            <p>Oct 26, 2024</p>
+                        </div>
+                        <button class="btn-view-profile">View Profile</button>
+                    </div>
+                    
+                    <div class="patient-card">
+                        <div class="patient-avatar">B</div>
+                        <div class="patient-info">
+                            <h4>Buddy</h4>
+                            <p>Golden Retriever</p>
+                            <p>Oct 26, 2024</p>
+                        </div>
+                        <button class="btn-view-profile">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="card-title">Your Profile Status</h2>
+                    
+                    <div class="status-item">
+                        <div class="checkbox">✓</div>
+                        <span class="status-text">Specialization:</span>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="checkbox">✓</div>
+                        <span class="status-text">Log Treatment</span>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Experience: Completed</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div style="text-align: right; font-size: 12px; color: #64748b; margin-top: 4px;">
+                            Available: Full
+                        </div>
+                    </div>
+                    
+                    <button class="btn-edit-profile">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
